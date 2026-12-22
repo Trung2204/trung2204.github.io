@@ -8,7 +8,8 @@ Plain HTML, no build step. GitHub Pages serves the files as they are.
 | `index.html` | Landing page with four links per assignment |
 | `i1/` to `i4/` | Results page of each individual assignment |
 | `style.css` | The look of every page |
-| `scene.svg` | Drawing on the landing page |
+| `scene.svg`, `avatar.jpg` | Drawing and portrait on the landing page |
+| `favicon.svg`, `favicon.png` | Browser tab icon |
 
 The group project's page lives in the team repository, not here.
 
