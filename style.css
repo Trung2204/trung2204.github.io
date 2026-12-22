@@ -1,0 +1,64 @@
+/* Shared look for every page. Colours are set once, here. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #10171c);
+  --ink: light-dark(#17212b, #e8eef2);
+  --soft: light-dark(#51606d, #a5b4bf);
+  --line: light-dark(#d5dce1, #33424d);
+  --link: light-dark(#0b5cad, #7dbcff);
+  --head: #123c4a;
+  --todo: light-dark(#ffe99a, #5c4a00);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { background: var(--head); color: #fff; padding: 48px max(20px, calc((100% - 920px) / 2)); }
+header a, header a:not([href]) { color: #fff; }
+header mark { color: #17212b; background: #ffe99a; }
+header p { margin: 8px 0 0; max-width: 68ch; }
+main, footer { max-width: 960px; margin-left: auto; margin-right: auto; }
+h1 { margin: 8px 0 0; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; }
+h2 { margin: 48px 0 12px; font-size: 26px; line-height: 1.2; }
+h3 { margin: 28px 0 8px; font-size: 19px; }
+main { padding: 8px 20px 48px; }
+main p, main li { max-width: 70ch; }
+a { color: var(--link); }
+footer { padding: 20px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+.note { color: var(--soft); }
+
+/* Anything still to be written. Remove the <mark> when you fill it in. */
+mark { background: var(--todo); color: inherit; padding: 1px 5px; border-radius: 3px; }
+
+/* A link with no href yet shows as "(to come)". Add the href and it becomes a normal link. */
+main a:not([href]) { color: var(--soft); }
+a:not([href])::after { content: " (to come)"; }
+
+/* Landing page: introduction */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; align-items: center; }
+.hero .lead { font-size: 21px; line-height: 1.4; margin: 14px 0; }
+.hero img { display: block; width: 100%; border-radius: 8px; }
+
+/* Landing page: list of assignments, text on the left and four links on the right */
+.works { list-style: none; margin: 0; padding: 0; }
+.work { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 40px; align-items: center; padding: 22px 0; border-top: 1px solid var(--line); }
+.work h3 { margin: 0; font-size: 20px; }
+.work h3 span { color: var(--soft); margin-right: 6px; }
+.work p { margin: 4px 0 0; }
+.work .due { color: var(--soft); font-size: 15px; }
+.links { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.links a { display: block; padding: 9px 14px; border: 1px solid var(--link); border-radius: 6px; font-size: 15px; white-space: nowrap; text-decoration: none; }
+.links a[href]:hover, .links a[href]:focus-visible { background: var(--link); color: var(--bg); }
+.links a:not([href]) { border-color: var(--line); }
+.links a:not([href])::after { content: none; }
+@media (max-width: 800px) {
+  .hero, .work { grid-template-columns: minmax(0, 1fr); }
+  .hero img { max-width: 420px; }
+  .links { flex-wrap: wrap; }
+}
+
+/* Tables and figures in the reports */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+figure { margin: 24px 0; }
+img { max-width: 100%; height: auto; }
+figcaption, caption { color: var(--soft); font-size: 15px; text-align: left; }
